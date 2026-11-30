@@ -69,4 +69,81 @@ Four SQL queries were created in "sql/queries.sql".
 
 6. Missing Values
 
-Missing subscriber values were not filled because Part A requires missing values to remain unchanged.S
+Missing subscriber values were not filled because Part A requires missing values to remain unchanged.
+
+---
+
+## Part B – Subscriber Churn Prediction
+
+### 1. Feature Engineering
+- Created successful recharge count for the last six months.
+- Created failed recharge count for the last six months.
+- Calculated days since the last successful recharge.
+- Merged features with subscriber data.
+- Final dataset: 2,400 rows and 20 columns.
+
+### 2. Data Leakage Prevention
+Excluded:
+- closure_request_logged
+- next_cycle_recharge_inr
+
+Leakage experiment:
+- Validation F1 with leakage: 0.9231
+- Validation F1 without leakage: 0.5275
+
+Both leakage columns were excluded from the final model.
+
+### 3. Dataset Splitting
+
+| Dataset | Rows |
+|---|---:|
+| Training | 1,440 |
+| Validation | 480 |
+| Test | 480 |
+
+Final model feature count: 16.
+
+### 4. Preprocessing
+- Numerical features: Median imputation and StandardScaler.
+- Categorical features: Most frequent imputation and OneHotEncoder.
+- Used a Scikit-learn preprocessing pipeline.
+
+### 5. Model Comparison
+
+| Model | Accuracy | F1 Score |
+|---|---:|---:|
+| Logistic Regression | 0.8208 | 0.5275 |
+| Decision Tree | 0.7625 | 0.5000 |
+| Random Forest | 0.8208 | 0.5169 |
+
+### 6. Cross Validation and Hyperparameter Tuning
+- 5-fold cross-validation.
+- Baseline mean F1: 0.5046.
+- Baseline standard deviation: 0.0863.
+- GridSearchCV: 10 parameter combinations.
+- Best C: 0.01.
+- Best class weight: balanced.
+- Best CV F1: 0.5850.
+- Best CV standard deviation: 0.0372.
+
+### 7. Final Test Results
+
+Selected model: Tuned Logistic Regression.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.7667 |
+| F1 Score | 0.6111 |
+| Precision | 0.4757 |
+| Recall | 0.8544 |
+
+Test confusion matrix:
+
+```text
+[[280  97]
+ [ 15  88]]
+```
+
+### 8. Saved Model Files
+- outputs/churn_model.joblib
+- outputs/test_scores.csv
