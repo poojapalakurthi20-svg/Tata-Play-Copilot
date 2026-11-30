@@ -147,3 +147,90 @@ Test confusion matrix:
 ### 8. Saved Model Files
 - outputs/churn_model.joblib
 - outputs/test_scores.csv
+## Part C — Segments, Spend Model and Revenue at Risk
+
+### 1. K-means Clustering
+
+Applied StandardScaler to tenure_months, hours_watched_per_week and monthly_recharge_inr for all 2,400 subscribers.
+
+Evaluated K-means for K=2 to K=8 using n_init=10 and random_state=42.
+
+Selected K=4 based on the elbow, silhouette scores and business interpretability.
+
+K=8 has lower inertia than K=2 because increasing the number of clusters reduces within-cluster distances. K=2 has the highest silhouette score because its two broad groups are relatively well separated. Neither result alone determines the best business segmentation.
+
+### 2. Subscriber Segments
+
+Created four subscriber segments:
+
+| Segment | Subscribers | Mean Tenure | Mean Weekly Hours | Mean Recharge | Churn Rate |
+|---|---:|---:|---:|---:|---:|
+| Core Subscribers | 593 | 23.58 | 7.08 | ₹301.33 | 22.43% |
+| Engaged Viewers | 543 | 34.16 | 22.24 | ₹559.73 | 13.44% |
+| Premium | 480 | 34.20 | 33.64 | ₹942.32 | 10.62% |
+| At-Risk | 784 | 6.32 | 14.85 | ₹513.51 | 32.78% |
+
+Premium represents the highest average monthly recharge. At-Risk represents the highest churn rate.
+
+Cluster numbers are identifiers only and do not represent an order or ranking.
+
+Recommended actions include retention incentives for At-Risk subscribers, loyalty benefits for Premium subscribers, relevant content recommendations for Engaged Viewers and recharge loyalty offers for Core Subscribers.
+
+**New Subscriber Assignment:** A subscriber with 4 months of tenure, 15 weekly viewing hours and ₹520 monthly recharge was assigned to At-Risk. The manually calculated nearest centroid distance was 0.152947, agreeing with kmeans.predict.
+
+### 3. Collinearity and Spend Prediction
+
+The correlation analysis identified five feature pairs with absolute correlation above 0.9:
+
+- Hours watched and HD hours: 0.979
+- Hours watched and sports hours: 0.947
+- Hours watched and channels watched: 0.938
+- HD hours and sports hours: 0.927
+- HD hours and channels watched: 0.921
+
+Used 1,886 non-churned subscribers to predict next-cycle recharge. The training dataset contained 1,508 rows and the test dataset contained 378 rows.
+
+| Model | Best Alpha | CV R² | Test R² | MAE | RMSE |
+|---|---:|---:|---:|---:|---:|
+| Linear Regression | N/A | 0.9941 | 0.993 | 20.1567 | 24.7015 |
+| Ridge | 0.01 | 0.9941 | 0.993 | 20.1564 | 24.7010 |
+| Lasso | 0.1 | 0.9941 | 0.993 | 20.1135 | 24.6488 |
+
+Lasso reduced the coefficients of tenure_months, hours_watched_per_week and channels_watched to zero. Highly correlated features contain overlapping information, so Lasso can retain one feature while removing another redundant feature.
+
+### 4. Coefficient Stability
+
+Compared Linear Regression and Ridge with alpha=30 using five random 80% subsamples of the training data.
+
+| Model | Population Standard Deviation |
+|---|---:|
+| Linear Regression | 1.9451 |
+| Ridge | 0.8955 |
+
+Ridge produced a more stable coefficient for hours_watched_per_week. This demonstrates that individual coefficients from models with correlated features should be interpreted carefully.
+
+### 5. Revenue at Risk
+
+Predicted next-cycle recharge for all 480 Part B test subscribers, including subscribers who actually churned.
+
+Calculated:
+
+Revenue at Risk = Churn Probability × Predicted Next-Cycle Recharge
+
+Selected the 15 subscribers with the highest revenue at risk.
+
+- Total revenue at risk for the top 15: ₹12,272.15
+- Actual churners among the top 15: 12 out of 15
+
+The retention priority list is built from Part B test-set subscribers whose actual churn outcomes are already known, so it illustrates the method and is not a forward-looking evaluation.
+
+### Part C Output Files
+
+- outputs/kmeans_results.csv
+- outputs/segment_profile.csv
+- outputs/segments.csv
+- outputs/correlation_matrix.csv
+- outputs/spend_model_results.csv
+- outputs/lasso_coefficients.csv
+- outputs/retention_priority.csv
+
