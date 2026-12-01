@@ -1,0 +1,17 @@
+question,expected_file,predicted_file,keyword_score,is_unanswerable,correct
+My top-up money was deducted but the recharge did not go through. When will I get it back?,recharge_and_refund_policy.txt,recharge_and_refund_policy.txt,4,False,True
+I paid cash at a shop and need my money returned. How long does that take?,recharge_and_refund_policy.txt,recharge_and_refund_policy.txt,6,False,True
+I topped up the wrong customer ID by mistake. Can the payment be moved?,recharge_and_refund_policy.txt,recharge_and_refund_policy.txt,6,False,True
+What happens if my automatic payment does not go through?,recharge_and_refund_policy.txt,recharge_and_refund_policy.txt,3,False,True
+Can I switch to a cheaper pack right away?,plan_change_policy.txt,retention_offers_policy.txt,4,False,False
+How many extra channel packs can I keep at once?,plan_change_policy.txt,plan_change_policy.txt,4,False,True
+What does it cost to get an HD capable box if I am on a Standard plan?,plan_change_policy.txt,plan_change_policy.txt,10,False,True
+Which discount does a long-term subscriber who is likely to leave get?,retention_offers_policy.txt,retention_offers_policy.txt,6,False,True
+Can a customer take two offers back to back?,retention_offers_policy.txt,retention_offers_policy.txt,4,False,True
+My picture keeps breaking up and freezing. What will the company do first?,technical_support_policy.txt,technical_support_policy.txt,4,False,True
+How soon does an engineer visit a Premium customer's home?,technical_support_policy.txt,plan_change_policy.txt,3,False,False
+What is the fee for not sending the set top box back after closing the account?,cancellation_policy.txt,cancellation_policy.txt,8,False,True
+Who won the cricket world cup final?,,retention_offers_policy.txt,2,True,False
+Give me a recipe for paneer butter masala.,,cancellation_policy.txt,2,True,False
+Does the company offer a student discount?,,retention_offers_policy.txt,4,True,False
+Is international roaming available on the mobile app?,,technical_support_policy.txt,4,True,False

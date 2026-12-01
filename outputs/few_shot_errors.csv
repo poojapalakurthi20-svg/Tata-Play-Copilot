@@ -1,0 +1,5 @@
+ticket_id,subscriber_id,text,true_category,text_length,predicted_category
+T0041,TP01253,"Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",plan_change,98,billing
+T0094,TP00991,I want to cancel my subscription because the picture keeps freezing.,cancellation,68,signal
+T0110,TP00447,"Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.",signal,88,cancellation
+T0136,TP02248,"Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.",signal,101,cancellation

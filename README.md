@@ -234,3 +234,91 @@ The retention priority list is built from Part B test-set subscribers whose actu
 - outputs/lasso_coefficients.csv
 - outputs/retention_priority.csv
 
+## Part D – Tata Play Subscriber Retention & Support Copilot
+
+### 1. Project Objective
+
+Built an AI-powered retention copilot that identifies high-risk subscribers and generates personalized retention recommendations using churn predictions, customer information, and company policy documents.
+
+### 2. Churn Model Integration
+
+- Loaded the trained churn prediction model from `outputs/churn_model.joblib`.
+- Reused the shared feature engineering function from `features.py`.
+- Excluded target and data leakage columns from model inputs.
+- Calculated churn probabilities for priority subscribers.
+- Assigned risk bands using the following thresholds:
+
+| Risk Band | Churn Probability |
+|---|---|
+| High | 0.40 or above |
+| Medium | 0.20 to below 0.40 |
+| Low | Below 0.20 |
+
+### 3. Retrieval-Augmented Generation (RAG)
+
+- Loaded five Tata Play policy documents.
+- Split policy documents into chunks using a chunk size of 400 characters and overlap of 60 characters.
+- Generated embeddings using Sentence Transformers (`all-MiniLM-L6-v2`).
+- Stored embeddings in an in-memory ChromaDB vector database using cosine distance.
+- Retrieved the top 3 relevant policy chunks for retention recommendations.
+
+### 4. Retention Recommendation Rules
+
+The copilot applies the following retention rules:
+
+| Subscriber Condition | Recommended Action |
+|---|---|
+| High risk and at least 3 failed recharges in 6 months | Auto-renew setup call and 7-day grace extension |
+| High risk and tenure of at least 12 months, without the condition above | 15% loyalty discount on the next 3 recharges |
+| Other High-risk subscribers | Free add-on pack for 2 months |
+| Medium or Low risk | No retention offer; continue monitoring |
+
+Only policy-supported recommendations are generated.
+
+### 5. LLM and Structured Output Validation
+
+- Used the shared LLM client to generate retention briefs.
+- Used a structured prompt with subscriber details and retrieved policy context.
+- Validated responses using Pydantic.
+- Checked subscriber ID, risk band, and policy source.
+- Saved successful records in JSON Lines format.
+
+### 6. Retention Copilot Results
+
+| Metric | Result |
+|---|---:|
+| Priority subscribers processed | 15 |
+| Valid retention briefs generated | 15 |
+| Errors | 0 |
+| High-risk subscribers | 15 |
+| Medium-risk subscribers | 0 |
+| Low-risk subscribers | 0 |
+| Correct policy source | 15/15 |
+
+All 15 selected priority subscribers received valid retention briefs.
+
+### 7. Output Files
+
+- `copilot.py` – Main retention copilot application.
+- `features.py` – Shared feature engineering logic.
+- `rag.py` – Policy document chunking, embeddings, and retrieval.
+- `llm_client.py` – LLM API client with retry handling.
+- `outputs/retention_briefs.jsonl` – Generated and validated retention recommendations.
+
+### 8. Project Limitations
+
+- The retention workflow was evaluated on 15 selected priority subscribers, not the entire subscriber population.
+- All 15 selected subscribers were classified as High risk; Medium- and Low-risk recommendations were not demonstrated in this run.
+- The LLM was run using the mock environment rather than a live production API.
+- The ChromaDB vector database is in memory and is rebuilt when the RAG module runs.
+- Recommendations are generated from available policy documents and historical subscriber data. Their real-world impact on reducing churn has not yet been measured.
+
+### 9. Future Improvements
+
+- Integrate a live LLM API.
+- Deploy the copilot as a web application.
+- Connect to live subscriber and recharge data.
+- Evaluate recommendations across High, Medium, and Low risk groups.
+- Track retention campaign outcomes and measure actual churn reduction.
+
+

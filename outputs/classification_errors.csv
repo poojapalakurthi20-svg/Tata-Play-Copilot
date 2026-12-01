@@ -1,0 +1,24 @@
+ticket_id,subscriber_id,text,true_category,text_length,predicted_category
+T0007,TP01333,The bill shows an extra add-on pack that I never asked for.,billing,59,plan_change
+T0009,TP01998,Kindly disconnect my set top box permanently.,cancellation,45,signal
+T0010,TP00113,Can I get HD channels on my current pack?,plan_change,41,signal
+T0022,TP01941,The bill shows an extra add-on pack that I never asked for.,billing,59,plan_change
+T0023,TP00259,Subscriber ID TP00259. Can I get HD channels on my current pack?,plan_change,64,signal
+T0030,TP02135,Subscriber ID TP02135. The bill shows an extra add-on pack that I never asked for.,billing,82,plan_change
+T0041,TP01253,"Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",plan_change,98,billing
+T0042,TP00794,Kindly disconnect my set top box permanently.,cancellation,45,signal
+T0045,TP02231,Can I get HD channels on my current pack?,plan_change,41,signal
+T0055,TP02116,Can I get HD channels on my current pack?,plan_change,41,signal
+T0073,TP02314,Subscriber ID TP02314. Kindly disconnect my set top box permanently.,cancellation,68,signal
+T0080,TP02193,Subscriber ID TP02193. Can I get HD channels on my current pack? This is urgent.,plan_change,80,signal
+T0083,TP01158,Subscriber ID TP01158. The bill shows an extra add-on pack that I never asked for.,billing,82,plan_change
+T0094,TP00991,I want to cancel my subscription because the picture keeps freezing.,cancellation,68,signal
+T0096,TP00285,The bill shows an extra add-on pack that I never asked for.,billing,59,plan_change
+T0097,TP01307,Subscriber ID TP01307. The bill shows an extra add-on pack that I never asked for.,billing,82,plan_change
+T0105,TP01672,Subscriber ID TP01672. The bill shows an extra add-on pack that I never asked for.,billing,82,plan_change
+T0108,TP00703,Can I get HD channels on my current pack?,plan_change,41,signal
+T0112,TP01756,Kindly disconnect my set top box permanently.,cancellation,45,signal
+T0120,TP01583,Subscriber ID TP01583. The bill shows an extra add-on pack that I never asked for.,billing,82,plan_change
+T0122,TP01273,Subscriber ID TP01273. Can I get HD channels on my current pack?,plan_change,64,signal
+T0128,TP00693,Subscriber ID TP00693. Can I get HD channels on my current pack?,plan_change,64,signal
+T0137,TP00639,Subscriber ID TP00639. Kindly disconnect my set top box permanently. Please help.,cancellation,81,signal
